@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE PSYCHOLOGY OF DESIRE | Kempa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            light: '#F3E5AB',
+                            DEFAULT: '#D4AF37',
+                            dark: '#996515',
+                        },
+                        onyx: '#0F0F0F',
+                        cream: '#F9F9F9',
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'serif'],
+                        accent: ['"Bebas Neue"', 'sans-serif'],
+                        body: ['"Poppins"', 'sans-serif'],
+                        ui: ['"Outfit"', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-gold': 'pulse-gold 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                    },
+                    keyframes: {
+                        'pulse-gold': {
+                            '0%, 100%': { boxShadow: '0 0 0 0 rgba(212, 175, 55, 0.4)' },
+                            '50%': { boxShadow: '0 0 0 15px rgba(212, 175, 55, 0)' },
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'slideUp': {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        'fadeIn': {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0F0F0F;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .page-container {
+            scroll-snap-type: y mandatory;
+            height: 100vh;
+            overflow-y: scroll;
+        }
+        .page-section {
+            scroll-snap-align: start;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            padding: 2rem;
+        }
+        .text-gold-gradient {
+            background: linear-gradient(to right, #D4AF37, #F3E5AB, #996515);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-border-gradient {
+            border: 2px solid;
+            border-image-source: linear-gradient(45deg, #D4AF37, #F3E5AB, #996515);
+            border-image-slice: 1;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0F0F0F; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 10px; }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body class="font-body">
+
+    <!-- NAVIGATION / TOC OVERLAY -->
+    <nav id="toc-nav" class="fixed top-0 left-0 w-full z-50 p-6 flex justify-between items-center transition-all duration-500 bg-gradient-to-b from-black/80 to-transparent">
+        <div class="text-gold font-accent text-2xl tracking-widest cursor-pointer" onclick="scrollToPage('cover')">KEMPA</div>
+        <button onclick="toggleMenu()" class="glass-panel p-3 rounded-full hover:scale-110 transition-transform">
+            <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+        </button>
+    </nav>
+
+    <!-- FULL SCREEN MENU -->
+    <div id="full-menu" class="fixed inset-0 z-[60] bg-onyx hidden opacity-0 transition-opacity duration-500 flex flex-col items-center justify-center space-y-6 text-center">
+        <button onclick="toggleMenu()" class="absolute top-6 right-6 text-gold hover:rotate-90 transition-transform duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <h2 class="font-accent text-gold text-4xl mb-8 tracking-widest">CONTENTS</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
+            <a href="#intro" onclick="toggleMenu()" class="text-xl hover:text-gold transition-colors font-ui">Introduction</a>
+            <a href="#ch1" onclick="toggleMenu()" class="text-xl hover:text-gold transition-colors font-ui">1. Decoding Desire</a>
+            <a href="#ch2" onclick="toggleMenu()" class="text-xl hover:text-gold transition-colors font-ui">2. The New Gold</a>
+            <a href="#ch3" onclick="toggleMenu()" class="text-xl hover:text-gold transition-colors font-ui">3. Master Triggers</a>
+            <a href="#ch4" onclick="toggleMenu()" class="text-xl hover:text-gold transition-colors font-ui">4. Emulating Giants</a>
+            <a href="#ch5" onclick="toggleMenu()" class="text-xl hover:text-gold transition-colors font-ui">5. Conversion Blueprint</a>
+            <a href="#ch6" onclick="toggleMenu()" class="text-xl hover:text-gold transition-colors font-ui">6. Monetizing Connection</a>
+            <a href="#ch7" onclick="toggleMenu()" class="text-xl hover:text-gold transition-colors font-ui">7. Amplifier Platforms</a>
+            <a href="#ch8" onclick="toggleMenu()" class="text-xl hover:text-gold transition-colors font-ui">8. The HOOK Method</a>
+            <a href="#ch9" onclick="toggleMenu()" class="text-xl hover:text-gold transition-colors font-ui">9. 7-Day Ignition</a>
+            <a href="#ch10" onclick="toggleMenu()" class="text-xl hover:text-gold transition-colors font-ui">10. Essential Toolkit</a>
+            <a href="#upsell" onclick="toggleMenu()" class="text-xl text-gold font-bold hover:underline transition-all">BONUS ACCELERATOR</a>
+        </div>
+    </div>
+
+    <div class="page-container">
+        
+        <!-- COVER PAGE -->
+        <section id="cover" class="page-section items-center text-center overflow-hidden">
+            <div class="absolute inset-0 z-0 opacity-20 pointer-events-none">
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gold/20 rounded-full blur-[120px] animate-pulse"></div>
+            </div>
+            <div class="z-10 max-w-5xl animate-fade-in">
+                <p class="font-accent text-gold tracking-[0.5em] mb-4 text-xl">KEMPA PRESENTS</p>
+                <h1 class="font-display text-7xl md:text-9xl font-bold mb-6 text-gold-gradient leading-tight">THE<br>PSYCHOLOGY<br>OF DESIRE</h1>
+                <p class="font-ui text-xl md:text-2xl text-white/80 max-w-2xl mx-auto mb-12 uppercase tracking-widest leading-relaxed">
+                    How to Turn Human Attention into a Profitable Online Income
+                </p>
+                <div class="flex flex-col items-center">
+                    <button onclick="scrollToPage('intro')" class="animate-pulse-gold bg-gold text-black font-accent text-2xl px-12 py-5 rounded-sm hover:scale-105 transition-all active:scale-95">
+                        BEGIN THE JOURNEY
+                    </button>
+                </div>
+            </div>
+            <div class="absolute bottom-10 animate-bounce">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+            </div>
+        </section>
+
+        <!-- INTRODUCTION -->
+        <section id="intro" class="page-section bg-white text-onyx">
+            <div class="max-w-4xl mx-auto reveal">
+                <h2 class="font-display text-5xl font-bold mb-8">Introduction: The Unseen Force</h2>
+                <div class="space-y-6 text-lg leading-relaxed text-onyx/80">
+                    <p>Desire is the primary driver of every transaction. Behind every click, every scroll, and every dollar spent lies an intricate web of human psychology that few truly master.</p>
+                    <div class="gold-border-gradient p-8 my-10 bg-onyx text-white">
+                        <p class="font-display italic text-2xl text-gold-light">"In the digital age, understanding human behavior isn't just a skill—it's the ultimate unfair advantage."</p>
+                    </div>
+                    <p>We are currently living through a Digital Gold Rush. This isn't about technology; it's about people. Those who learn to decode the architecture of human drive are the ones who build lucrative, sustainable enterprises while others struggle for scraps of attention.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 1 -->
+        <section id="ch1" class="page-section bg-onyx text-white">
+            <div class="max-w-5xl mx-auto reveal">
+                <p class="font-accent text-gold text-2xl mb-2">CHAPTER ONE</p>
+                <h2 class="font-display text-5xl md:text-6xl font-bold mb-12 text-gold-gradient">Decoding Desire</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Framework Card -->
+                    <div class="glass-panel p-6 rounded-lg group hover:bg-gold/10 transition-all">
+                        <div class="text-gold mb-4 text-3xl font-accent">01. Pleasure</div>
+                        <p class="text-sm text-white/70">The pursuit of comfort and dopamine hits. Digital platforms are built on this feedback loop.</p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-lg group hover:bg-gold/10 transition-all">
+                        <div class="text-gold mb-4 text-3xl font-accent">02. Status</div>
+                        <p class="text-sm text-white/70">The evolutionary need to be seen as superior or successful within a social hierarchy.</p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-lg group hover:bg-gold/10 transition-all">
+                        <div class="text-gold mb-4 text-3xl font-accent">03. Validation</div>
+                        <p class="text-sm text-white/70">The craving for external confirmation that we are enough, talented, or correct.</p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-lg group hover:bg-gold/10 transition-all">
+                        <div class="text-gold mb-4 text-3xl font-accent">04. Security</div>
+                        <p class="text-sm text-white/70">The fundamental drive to protect ourselves from loss, failure, or uncertainty.</p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-lg group hover:bg-gold/10 transition-all">
+                        <div class="text-gold mb-4 text-3xl font-accent">05. Belonging</div>
+                        <p class="text-sm text-white/70">The primal instinct to be part of a tribe. Community is the ultimate retention tool.</p>
+                    </div>
+                    <div class="glass-panel p-6 rounded-lg group hover:bg-gold/10 transition-all">
+                        <div class="text-gold mb-4 text-3xl font-accent">06. Growth</div>
+                        <p class="text-sm text-white/70">The aspirational desire to become a better version of oneself.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 2 & 3 HYBRID -->
+        <section id="ch2" class="page-section bg-cream text-onyx">
+            <div class="max-w-5xl mx-auto reveal">
+                <div class="flex flex-col md:flex-row gap-12 items-center">
+                    <div class="md:w-1/2">
+                        <h2 class="font-display text-5xl font-bold mb-6">Attention: The New Gold</h2>
+                        <p class="text-lg mb-6">Focus is the most finite resource on Earth. In the digital economy, Attention is the currency, and Emotion is the fuel that moves it.</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-3">
+                                <span class="text-gold text-2xl">✦</span>
+                                <span>Logic processes information, but <strong>Emotion</strong> drives action.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-gold text-2xl">✦</span>
+                                <span>Virality isn't random; it's a response to high-arousal emotions.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="md:w-1/2 glass-panel p-8 bg-onyx text-white rounded-2xl relative">
+                        <div class="absolute -top-4 -left-4 bg-gold text-black font-accent px-4 py-1">MASTER TRIGGERS</div>
+                        <div class="space-y-4 font-ui">
+                            <div class="border-b border-gold/20 pb-2 flex justify-between"><span>Scarcity</span><span class="text-gold">Limited Supply</span></div>
+                            <div class="border-b border-gold/20 pb-2 flex justify-between"><span>Social Proof</span><span class="text-gold">The Crowd Effect</span></div>
+                            <div class="border-b border-gold/20 pb-2 flex justify-between"><span>Authority</span><span class="text-gold">Expert Trust</span></div>
+                            <div class="border-b border-gold/20 pb-2 flex justify-between"><span>Curiosity</span><span class="text-gold">The Open Loop</span></div>
+                            <div class="border-b border-gold/20 pb-2 flex justify-between"><span>Transformation</span><span class="text-gold">The "New Me"</span></div>
+                        </div>
+                        <p class="mt-6 text-xs italic text-white/50">*Combine at least 3 for maximum conversion impact.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 5: CONVERSION BLUEPRINT (Bento Style) -->
+        <section id="ch5" class="page-section bg-onyx text-white">
+            <div class="max-w-6xl mx-auto w-full reveal">
+                <h2 class="font-accent text-6xl text-center mb-16 tracking-widest text-gold">THE CONVERSION BLUEPRINT</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 auto-rows-[150px]">
+                    <div class="md:col-span-2 md:row-span-2 glass-panel p-8 flex flex-col justify-center rounded-3xl border-gold/40">
+                        <span class="text-gold font-accent text-7xl mb-4">01</span>
+                        <h3 class="font-display text-3xl font-bold mb-4">ATTENTION</h3>
+                        <p class="text-white/70">Stop the scroll. Without eyes on your offer, nothing else matters. This is the top of your funnel.</p>
+                    </div>
+                    <div class="md:col-span-2 glass-panel p-8 flex items-center gap-6 rounded-3xl">
+                        <span class="text-gold font-accent text-5xl">02</span>
+                        <div>
+                            <h3 class="font-display text-2xl font-bold">EMOTION</h3>
+                            <p class="text-sm text-white/70">Make them feel the gap between where they are and where they want to be.</p>
+                        </div>
+                    </div>
+                    <div class="md:col-span-1 glass-panel p-6 flex flex-col justify-between rounded-3xl border-white/10">
+                        <span class="text-gold font-accent text-4xl">03</span>
+                        <h3 class="font-bold">TRUST</h3>
+                    </div>
+                    <div class="md:col-span-1 glass-panel p-6 flex flex-col justify-between rounded-3xl border-white/10">
+                        <span class="text-gold font-accent text-4xl">04</span>
+                        <h3 class="font-bold">OFFER</h3>
+                    </div>
+                    <div class="md:col-span-2 glass-panel p-8 flex items-center justify-center bg-gold/10 rounded-3xl border-gold animate-pulse">
+                        <div class="text-center">
+                            <span class="font-accent text-4xl text-gold">05 THE SALE</span>
+                            <p class="text-xs uppercase tracking-widest mt-1">Transaction of Value</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 8: THE HOOK METHOD -->
+        <section id="ch8" class="page-section bg-white text-onyx">
+            <div class="max-w-4xl mx-auto reveal">
+                <div class="text-center mb-12">
+                    <h2 class="font-display text-6xl font-bold mb-4">The H.O.O.K. Method</h2>
+                    <p class="font-ui tracking-widest text-gold-dark font-bold">5 STEPS TO VIRAL CONTENT</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="group flex items-center gap-6 p-6 border-l-4 border-gold hover:bg-gold/5 transition-all">
+                        <div class="font-accent text-4xl text-gold opacity-30 group-hover:opacity-100">01</div>
+                        <div>
+                            <h4 class="font-bold text-xl">HOOK (0-3 Seconds)</h4>
+                            <p class="text-onyx/70">The visual or verbal pattern interrupt that captures the lizard brain.</p>
+                        </div>
+                    </div>
+                    <div class="group flex items-center gap-6 p-6 border-l-4 border-gold/60 hover:bg-gold/5 transition-all">
+                        <div class="font-accent text-4xl text-gold opacity-30 group-hover:opacity-100">02</div>
+                        <div>
+                            <h4 class="font-bold text-xl">PROBLEM</h4>
+                            <p class="text-onyx/70">Agitate a specific pain point your audience is facing right now.</p>
+                        </div>
+                    </div>
+                    <div class="group flex items-center gap-6 p-6 border-l-4 border-gold/40 hover:bg-gold/5 transition-all">
+                        <div class="font-accent text-4xl text-gold opacity-30 group-hover:opacity-100">03</div>
+                        <div>
+                            <h4 class="font-bold text-xl">EMOTION</h4>
+                            <p class="text-onyx/70">Inject a story or feeling to bridge the gap between problem and solution.</p>
+                        </div>
+                    </div>
+                    <div class="group flex items-center gap-6 p-6 border-l-4 border-gold/20 hover:bg-gold/5 transition-all">
+                        <div class="font-accent text-4xl text-gold opacity-30 group-hover:opacity-100">04</div>
+                        <div>
+                            <h4 class="font-bold text-xl">SOLUTION</h4>
+                            <p class="text-onyx/70">The actionable insight or "the how" that solves the core problem.</p>
+                        </div>
+                    </div>
+                    <div class="group flex items-center gap-6 p-6 border-l-4 border-gold/10 hover:bg-gold/5 transition-all">
+                        <div class="font-accent text-4xl text-gold opacity-30 group-hover:opacity-100">05</div>
+                        <div>
+                            <h4 class="font-bold text-xl">CALL TO ACTION</h4>
+                            <p class="text-onyx/70">Direct, unambiguous instruction on what to do next.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER 9: 7-DAY IGNITION -->
+        <section id="ch9" class="page-section bg-onyx text-white">
+            <div class="max-w-6xl mx-auto w-full reveal">
+                <h2 class="font-accent text-5xl text-gold mb-12 text-center">7-DAY IGNITION PLAN</h2>
+                <div class="flex overflow-x-auto pb-8 gap-6 snap-x">
+                    <div class="min-w-[300px] snap-center glass-panel p-8 rounded-2xl border-t-4 border-gold">
+                        <h4 class="font-accent text-2xl text-gold mb-4">DAY 1: NICHE</h4>
+                        <p class="text-sm text-white/60">Identify a high-desire problem and define your specific audience segment.</p>
+                    </div>
+                    <div class="min-w-[300px] snap-center glass-panel p-8 rounded-2xl">
+                        <h4 class="font-accent text-2xl text-white/40 mb-4">DAY 2: PRODUCT</h4>
+                        <p class="text-sm text-white/60">Draft your transformation offer. What is the specific outcome you sell?</p>
+                    </div>
+                    <div class="min-w-[300px] snap-center glass-panel p-8 rounded-2xl">
+                        <h4 class="font-accent text-2xl text-white/40 mb-4">DAY 3: ASSETS</h4>
+                        <p class="text-sm text-white/60">Create your digital product using tools like Canva and ChatGPT.</p>
+                    </div>
+                    <div class="min-w-[300px] snap-center glass-panel p-8 rounded-2xl">
+                        <h4 class="font-accent text-2xl text-white/40 mb-4">DAY 4: FUNNEL</h4>
+                        <p class="text-sm text-white/60">Set up your sales page on Gumroad or Beacons. Link your payments.</p>
+                    </div>
+                    <div class="min-w-[300px] snap-center glass-panel p-8 rounded-2xl">
+                        <h4 class="font-accent text-2xl text-white/40 mb-4">DAY 5: CONTENT</h4>
+                        <p class="text-sm text-white/60">Produce 5 pieces of high-hook content based on the HOOK method.</p>
+                    </div>
+                    <div class="min-w-[300px] snap-center glass-panel p-8 rounded-2xl">
+                        <h4 class="font-accent text-2xl text-white/40 mb-4">DAY 6: LAUNCH</h4>
+                        <p class="text-sm text-white/60">Release your content. Engage with every comment. Drive traffic.</p>
+                    </div>
+                    <div class="min-w-[300px] snap-center glass-panel p-8 rounded-2xl bg-gold/20">
+                        <h4 class="font-accent text-2xl text-gold mb-4">DAY 7: ANALYZE</h4>
+                        <p class="text-sm text-white/60">Review your stats. Double down on what worked. Scale the desire.</p>
+                    </div>
+                </div>
+                <p class="text-center mt-8 text-white/40 animate-pulse">Swipe to see full sequence →</p>
+            </div>
+        </section>
+
+        <!-- CONCLUSION -->
+        <section class="page-section bg-white text-onyx">
+            <div class="max-w-3xl mx-auto text-center reveal">
+                <h2 class="font-display text-5xl font-bold mb-8 italic">The Predictable Path</h2>
+                <p class="text-xl leading-relaxed mb-10">
+                    Online income isn't a mystery reserved for the lucky. It is a predictable outcome of mastering human behavior, capturing attention, and delivering value that satisfies deep-seated desires. You now have the architecture. The only question left is: <strong>Will you build?</strong>
+                </p>
+                <div class="flex justify-center gap-8 items-center">
+                    <div class="h-[1px] w-20 bg-gold"></div>
+                    <div class="font-accent text-2xl">KEMPA</div>
+                    <div class="h-[1px] w-20 bg-gold"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- UPSELL PAGE / BONUS ACCELERATOR -->
+        <section id="upsell" class="page-section bg-onyx text-white">
+            <div class="absolute inset-0 z-0 overflow-hidden">
+                <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-gold/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2"></div>
+            </div>
+            <div class="max-w-5xl mx-auto z-10 w-full reveal">
+                <div class="text-center mb-16">
+                    <span class="bg-gold text-black px-6 py-2 font-accent text-xl tracking-tighter mb-4 inline-block">EXCLUSIVE UPGRADE</span>
+                    <h2 class="font-display text-6xl md:text-7xl font-bold text-gold-gradient mt-4">THE PREMIUM ACCELERATOR</h2>
+                    <p class="text-white/60 text-xl mt-4">Skip the trial and error. Explode your growth in 30 days.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                    <div class="glass-panel p-8 rounded-3xl border-gold/30">
+                        <h4 class="font-accent text-2xl text-gold mb-6 uppercase">What's Inside</h4>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                <span>Viral Hook Library (100+ proven templates)</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                <span>High-Converting Sales Page Templates</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                                <span>30-Day Growth System & Strategy</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-col justify-center items-center p-8 bg-gold text-black rounded-3xl text-center transform hover:scale-105 transition-all">
+                        <p class="font-accent text-2xl mb-2 opacity-70">LIMITED AVAILABILITY</p>
+                        <h3 class="font-display text-5xl font-bold mb-6 italic">Unlock Everything</h3>
+                        <a href="https://gumroad.com" target="_blank" class="bg-black text-gold font-accent text-3xl px-10 py-4 rounded-sm animate-pulse-gold">
+                            GET THE BUNDLE
+                        </a>
+                        <p class="mt-4 text-xs font-bold uppercase tracking-widest">Immediate Access via Email</p>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <p class="text-white/40 mb-4">Connect with me</p>
+                    <div class="flex justify-center gap-6 text-gold font-accent text-2xl">
+                        <a href="https://x.com/KempaOfficial" target="_blank" class="hover:underline">X (@KempaOfficial)</a>
+                        <a href="https://instagram.com" target="_blank" class="hover:underline">INSTAGRAM</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DISCLOSURE FOOTER (Subtle) -->
+        <section class="min-h-[30vh] flex flex-col items-center justify-center p-8 text-center bg-onyx border-t border-white/5">
+            <div class="max-w-2xl text-[10px] text-white/30 uppercase tracking-[0.2em] leading-relaxed">
+                Legal & Disclosures: This ebook is for educational purposes only. Results are not guaranteed. Earnings depend on individual effort, market conditions, and consistency. © 2026 Kempa.
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('full-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                setTimeout(() => {
+                    menu.classList.remove('opacity-0');
+                    menu.classList.add('opacity-100');
+                }, 10);
+            } else {
+                menu.classList.remove('opacity-100');
+                menu.classList.add('opacity-0');
+                setTimeout(() => menu.classList.add('hidden'), 500);
+            }
+        }
+
+        // Scroll to Specific Page
+        function scrollToPage(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Reveal animations on scroll
+        const observerOptions = {
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Sticky Nav behavior
+        const container = document.querySelector('.page-container');
+        container.addEventListener('scroll', () => {
+            const nav = document.getElementById('toc-nav');
+            if (container.scrollTop > 100) {
+                nav.classList.add('bg-onyx/90', 'backdrop-blur-md');
+                nav.classList.remove('from-black/80');
+            } else {
+                nav.classList.remove('bg-onyx/90', 'backdrop-blur-md');
+                nav.classList.add('from-black/80');
+            }
+        });
+    </script>
+</body>
+</html>
